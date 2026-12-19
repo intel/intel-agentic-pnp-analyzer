@@ -9,7 +9,7 @@ It unifies workload execution, hardware telemetry collection, automated scoring,
 ## Key Capabilities
 
 - **End-to-End Agentic PnP Analysis:** Run realistic multi-step agentic workloads while automatically capturing task quality, time-to-first-token (TTFT), decode throughput (tokens/sec), end-to-end duration, and energy consumption.
-- **Synchronized Hardware Telemetry:** Collect hardware power, frequency, residency, and thermal data with **Intel® SoCWatch** and **Intel® Power and Thermal Analysis Tool (PTAT)**, with interactive timeline charts aligned to model and tool execution phases.
+- **Synchronized Hardware Telemetry:** Collect hardware power, frequency, residency, and thermal data with **Intel® SoCWatch** and other platform telemetry tools, with interactive timeline charts aligned to model and tool execution phases.
 - **Plug-and-Play Architecture:** Swap models, agent frameworks, inference backends, skills, and MCP servers through declarative JSON manifests without modifying application code.
 - **Interactive GUI & Unattended Lab Automation:** Configure and compare runs visually in the desktop dashboard (HTML reports + Excel matrix export), or automate multi-platform sweeps via the bundled CLI batch scripts (`batch-test.ps1` on Windows, `batch-test.sh` on Linux).
 - **Automated Setup:** Automatically downloads and configures supported inference backends and workload models on first run.
@@ -50,7 +50,7 @@ It unifies workload execution, hardware telemetry collection, automated scoring,
 
 - **Hardware:** Intel® AI PC based on Meteor Lake or newer platforms
 - **Operating System:** Windows 11 or Linux (x86_64)
-- **Privileges:** Administrator (Windows) or `root` (Linux) privileges are required only when collecting hardware-level telemetry via Intel® SoCWatch or PTAT
+- **Privileges:** Administrator (Windows) or `root` (Linux) privileges maybe be required only when collecting hardware-level telemetry 
 - **Network:** Internet access is required for initial automatic download of inference backends and models (offline execution is supported once cached)
 
 ---
