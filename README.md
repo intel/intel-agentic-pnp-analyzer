@@ -1,46 +1,79 @@
-# Intel® Agentic Power and Performance Analyzer (Intel® Agentic PnP Analyzer)
+# Intel® Agentic Power and Performance Analyzer
 
-Intel® Agentic PnP Analyzer is a benchmark for measuring how responsive, efficient, and power-hungry
-agentic AI workloads are when they run on local client hardware. It runs complete agent tasks, such as
-turning a whitepaper into a presentation, against a locally served model.
+**Intel® Agentic Power and Performance Analyzer** (`Intel® Agentic PnP Analyzer`) is a plug-and-play benchmarking tool for evaluating the **quality, latency, power, and energy** of agentic AI workloads on Intel® platforms.
 
-## How it works
+It unifies workload execution, hardware telemetry collection, automated scoring, and comparative reporting into a single workflow — making it easy to compare how models, agent frameworks, inference backends, and tool configurations behave end to end on Intel AI PCs.
 
-```text
-Benchmark runner
-  |- starts or validates a local OpenAI-compatible model server (OVMS, llama.cpp, ...)
-  |- launches an agent harness (e.g. Microsoft Agent Framework)
-  |    |- discovers Agent Skills (SKILL.md) and MCP tool servers from a registry
-  |    `- lets the model choose its own tool order and workflow
-  |- records timing, token usage, tool-call efficiency, and power telemetry
-  `- scores the artifacts and renders a standalone dashboard.html for each run
-```
+---
 
-- **Open agent workflow:** the runner does not script the task. The model has to find the skills and
-  tools it needs and produce the result itself.
-- **Pluggable capabilities:** skills (`SKILL.md`) explain how to do the work, and MCP servers carry it
-  out. Either can be swapped through configuration.
-- **Agent efficiency metrics:** model turns, tool calls and success rate, repeated or failed calls, and
-  input/output tokens, attributed to each turn.
-- **Energy and power telemetry:** optional CodeCarbon estimates and pluggable hardware telemetry providers.
-- **Deterministic scoring:** quality gates check the artifacts, and a 0–100 workload score combines
-  duration and energy targets.
+## Key Capabilities
 
-## Outputs
+- **End-to-End Agentic PnP Analysis:** Run realistic multi-step agentic workloads while automatically capturing task quality, time-to-first-token (TTFT), decode throughput (tokens/sec), end-to-end duration, and energy consumption.
+- **Synchronized Hardware Telemetry:** Collect hardware power, frequency, residency, and thermal data with **Intel® SoCWatch** and **Intel® Power and Thermal Analysis Tool (PTAT)**, with interactive timeline charts aligned to model and tool execution phases.
+- **Plug-and-Play Architecture:** Swap models, agent frameworks, inference backends, skills, and MCP servers through declarative JSON manifests without modifying application code.
+- **Interactive GUI & Unattended Lab Automation:** Configure and compare runs visually in the desktop dashboard (HTML reports + Excel matrix export), or automate multi-platform sweeps via the bundled CLI batch scripts (`batch-test.ps1` on Windows, `batch-test.sh` on Linux).
+- **Automated Setup:** Automatically downloads and configures supported inference backends and workload models on first run.
 
-Each run writes `result.json` (status and timing), `score.json` (quality checks and score), optional
-telemetry JSON files, and `dashboard.html`, a self-contained offline report with KPIs, timeline, quality
-checks, artifacts, and telemetry. Batch runs also write `batch.json` and a comparison dashboard.
+---
 
-Scores are workload-specific and provisional. They describe one combination of model, backend,
-capabilities, and workload, so they are not universal hardware scores.
+## Built-in Workloads
 
-## Contributing and security
+| Workload | Category | Primary Focus | Typical Devices |
+|---|---|---|---|
+| **App Icons** (`app_icons`) | Creative / Image Gen | Multi-icon generation and validation using an LLM + diffusion image generator | GPU |
+| **Stock Market Presentation** (`stock_market_presentation`) | Office / Productivity | Financial data reading and automated PowerPoint deck creation | GPU |
+| **Stock Market Presentation with Images** (`stock_market_presentation_with_images`) | Office / Multimodal | Deck creation combined with generated slide visuals | CPU, GPU |
+| **Whitepaper to Presentation** (`whitepaper_to_presentation`) | Office / Document | Long-document ingestion, synthesis, and presentation generation | GPU |
+| **Meeting Summary Speech** (`meeting_todos`) | Office / Speech (TTS) | Transcript summarization and audio synthesis with Kokoro TTS *(validated on Intel® Lunar Lake and Panther Lake; additional platforms coming soon)* | CPU, GPU |
+| **Receipt Financial Analysis** (`receipt_financial_analysis`) | Document / OCR | Receipt OCR extraction, financial spreadsheet analysis, and report generation | GPU, NPU |
+| **Concurrent Meeting & Coding** (`concurrent_meeting_coding`) | Multitasking / Coding | Coding workflow executed concurrently with a simulated live meeting load | CPU, GPU, NPU |
+| **SWE-bench Lite** (`swebench_lite`) | Software Engineering | Offline repository navigation, bug fixing, patch generation, and unit-test verification | GPU |
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+---
 
-## License
+## Supported Agent Frameworks & Inference Backends
 
-The documentation in this repository is licensed under the
-[Creative Commons Attribution 4.0 International (CC-BY-4.0)](https://creativecommons.org/licenses/by/4.0/)
-license. See [LICENSE](LICENSE).
+### Agent Frameworks & Harnesses
+- Microsoft Agent Framework (MAF)
+- OpenAI Agents SDK
+- LangChain Deep Agents
+- Claude Agent SDK
+- DeepSeek Harness
+
+### Inference Backends
+- **OpenVINO™ Model Server (OVMS)**
+- **`llama.cpp`** (GGUF)
+
+---
+
+## System Requirements
+
+- **Hardware:** Intel® AI PC based on Meteor Lake or newer platforms
+- **Operating System:** Windows 11 or Linux (x86_64)
+- **Privileges:** Administrator (Windows) or `root` (Linux) privileges are required only when collecting hardware-level telemetry via Intel® SoCWatch or PTAT
+- **Network:** Internet access is required for initial automatic download of inference backends and models (offline execution is supported once cached)
+
+---
+
+## Getting Started
+
+1. Download and extract the portable package for your platform (`Windows` `.zip` or `Linux` `.tar.gz`).
+2. Launch **`AgentPnPAnalyzer.exe`** (Windows) or **`./AgentPnPAnalyzer`** (Linux) to open the GUI.
+3. Select a workload card on the **Configure** tab, choose your model/framework/backend, and click **Run** (or add multiple configurations to a batch).
+4. View quality, latency, and synchronized power/energy timelines in **Run History** or open the generated `dashboard.html` report.
+
+For unattended lab runs, use the bundled **`batch-test.ps1`** (Windows) or **`batch-test.sh`** (Linux) script in the package root.
+
+---
+
+## Release Notes
+
+See [Release Notes](./release/release-notes.md) for version highlights, included components, and known limitations.
+
+---
+
+## Disclaimer
+
+- **Manifest Responsibility:** Users are responsible for reviewing and validating any custom or edited manifests before execution.
+- **AI Output Limitations:** AI models can generate inaccurate, incomplete, or unexpected outputs; generated artifacts and scores should be reviewed accordingly.
+- **Hardware Capability:** Benchmark quality, latency, and power/energy scores depend on platform compute, memory, thermal, and power capabilities. Systems with limited hardware resources may experience slower throughput, timeouts, or lower scores.
