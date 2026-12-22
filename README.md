@@ -14,6 +14,24 @@ It unifies workload execution, hardware telemetry collection, automated scoring,
 - **Interactive GUI & Unattended Lab Automation:** Configure and compare runs visually in the desktop dashboard (HTML reports + Excel matrix export), or automate multi-platform sweeps via the bundled CLI batch scripts (`batch-test.ps1` on Windows, `batch-test.sh` on Linux).
 - **Automated Setup:** Automatically downloads and configures supported inference backends and workload models on first run.
 
+<br />
+
+<p align="center">
+  <img width="1660" height="611" alt="Agentic Workflow Comparison dashboard displaying illustrative synthetic metrics across runs" src="https://github.com/user-attachments/assets/14f6d0c7-35f9-45d1-ad3d-e9cc07176cfc" />
+  <br />
+  <em>Figure 1: Compare agentic workflows across frameworks, models, and inference backends. Evaluate task quality, execution time, token usage, throughput, tool reliability, and result repeatability in a unified dashboard. (Synthetic data shown for illustration.)</em>
+</p>
+
+
+<p align="center">
+  <img width="1490" height="688" alt="Hardware telemetry and workflow correlation chart showing illustrative synthetic power and frequency traces" src="https://github.com/user-attachments/assets/cb06b71b-f37d-4e57-b957-62546f3646a3" />
+  <br />
+  <em>Figure 2: Correlate agent execution events, model turns, and tool calls with hardware power and frequency telemetry. Identify workload phases and investigate system-level performance and energy behavior beyond model inference alone. (Synthetic data shown for illustration.)</em>
+</p>
+
+> *Note: Screenshots use synthesized data for illustration purposes only and do not represent real platform measurements. Displayed results illustrate Agentic-PnP-Analyzer capabilities and should not be interpreted as generalized hardware, model, or framework performance rankings.*
+
+
 ---
 
 ## Built-in Workloads
