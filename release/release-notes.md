@@ -40,13 +40,15 @@ Intel® Agentic PnP Analyzer unifies workload execution, hardware telemetry coll
 
 ### System Requirements
 
-- **Hardware:** Intel AI PC based on Meteor Lake (MTL) or newer platforms
+- **Hardware:** Intel AI PC with Intel® Core™ Ultra processors (Series 1 or newer)
 - **Operating Systems:** Windows 11 or Linux
 - **Network:** Internet access for initial automatic download and configuration of OVMS, `llama.cpp` binaries, and workload models (offline execution is supported for SWE-bench Lite once cached; proxy environments require proxy configuration during initial setup)
 
 ### Known Limitations
 
 - Hardware-level power and telemetry collection via SoCWatch and PTAT requires Administrator (Windows) or root (Linux) privileges.
+- Hardware power and utilization telemetry currently covers CPU package and integrated GPU (iGPU); discrete GPU power and utilization telemetry is not yet supported.
+- 512×512 image generation via LCM Dreamshaper v7 (`OVMS 2026.4.1`) and Kokoro TTS workloads are currently validated on Intel® Core™ Ultra integrated GPU platforms; support for additional platforms and discrete Intel® Arc™ Pro GPUs is coming in a future update.
 - PTAT and SoCWatch power telemetry readings are inaccurate when Secure Boot is enabled.
 - Psys power readings may be inaccurate due to underlying telemetry tool limitations.
 - ModelScope is not currently supported in the PRC; a VPN is required for initial downloads.
